@@ -27,6 +27,78 @@ Tick these off as you go, and commit after each one.
 - [ ] **6. Create a CLI for students to enter partial phrases and get completions.**  
       Hint: Create a CLI for students to enter partial phrases and get completions.
 
+# Medical Terminology Helper
+
+A command-line assistant that completes medical phrases and definitions using a GPT language model built and trained from scratch in PyTorch on a curated public-domain medical corpus.
+
+## Features
+- **Byte-Pair Encoding (BPE) Tokenizer** trained from scratch on medical terminology
+- **Causal Multi-Head Self-Attention & Transformer Blocks** implemented in PyTorch
+- **Autoregressive Text Generation** with temperature and top-k sampling
+- **Interactive & Single-Prompt CLI** for quick medical term lookup and completion
+
+## Setup & Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/sinchana0901/medical-terminology-helper.git](https://github.com/sinchana0901/medical-terminology-helper.git)
+   cd medical-terminology-helper
+   ```
+
+2. **Create and activate a Python 3.12 virtual environment**
+   - **Windows (PowerShell):**
+     ```powershell
+     py -3.12 -m venv .venv
+     .venv\Scripts\Activate.ps1
+     ```
+   - **macOS / Linux:**
+     ```bash
+     python3.12 -m venv .venv
+     source .venv/bin/activate
+     ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Configure environment variables (optional)**
+   ```bash
+   cp .env.example .env
+   ```
+
+## Usage
+
+- **Verify CLI setup:**
+  ```bash
+  python -m app.cli hello
+  ```
+
+- **Train the GPT model on the medical corpus:**
+  ```bash
+  python -m app.cli train --steps 400
+  ```
+
+- **Complete a single medical phrase:**
+  ```bash
+  python -m app.cli complete "Cardiology:"
+  ```
+  Optional flags: `--max-tokens 40`, `--temperature 0.8`
+
+- **Start an interactive session:**
+  ```bash
+  python -m app.cli interactive
+  ```
+  Type any partial medical phrase (e.g., `Neurology:`, `Artery:`, `Homeostasis:`) to get a completion. Type `quit` or `exit` to stop.
+
+## Running Tests
+
+Run the full test suite (all 6 milestones + smoke tests):
+```bash
+pytest
+```
+
+
 ## Run it
 
 You need Python 3.12 and git.
