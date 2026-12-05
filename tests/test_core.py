@@ -4,7 +4,8 @@ They start skipped. Remove the `skip` line as you work on each milestone.
 """
 import pytest
 import torch
-from app.core import milestone_1, milestone_2, milestone_3, milestone_4
+from app.core import milestone_1, milestone_2, milestone_3, milestone_4, milestone_5
+
 
 
 # Milestone 1: Curate a small corpus of public domain medical texts (e.g., anatomy, physiology).
@@ -74,9 +75,17 @@ def test_milestone_4(tmp_path):
     assert isinstance(result["model"], torch.nn.Module)
 
 # Milestone 5: Implement a text generation function to complete medical phrases or definitions.
-@pytest.mark.skip(reason="remove this line when you start milestone 5")
-def test_milestone_5():
-    raise NotImplementedError("write the test for milestone 5")
+# Milestone 5: Implement a text generation function to complete medical phrases or definitions.
+def test_milestone_5(tmp_path):
+    ckpt_path = tmp_path / "test_gpt.pt"
+    milestone_4(steps=30, batch_size=8, save_path=ckpt_path)
+
+    prompt = "Cardiology:"
+    completion = milestone_5(prompt=prompt, max_new_tokens=20, checkpoint_path=ckpt_path)
+
+    assert isinstance(completion, str)
+    assert completion.startswith(prompt)
+    assert len(completion) > len(prompt)
 
 
 # Milestone 6: Create a CLI for students to enter partial phrases and get completions.

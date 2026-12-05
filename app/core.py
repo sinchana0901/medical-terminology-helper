@@ -267,8 +267,55 @@ def milestone_4(
 
 # --- Milestone 5: Implement a text generation function to complete medical phrases or definitions.
 # Hint: Implement a text generation function to complete medical phrases or definitions.
-def milestone_5():  # TODO(milestone 5)
-    raise NotImplementedError("TODO(milestone 5)")
+def load_checkpoint(checkpoint_path: Path = CHECKPOINT_PATH) -> tuple[MedicalGPT, BPETokenizer]:
+    checkpoint_path = Path(checkpoint_path)
+    if not checkpoint_path.exists():
+        milestone_4(save_path=checkpoint_path)
+
+    ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+
+    tokenizer = BPETokenizer(vocab_size=ckpt["tokenizer"]["target_vocab_size"])
+    tokenizer.merges = ckpt["tokenizer"]["merges"]
+    tokenizer.vocab = ckpt["tokenizer"]["vocab"]
+
+    model = MedicalGPT(**ckpt["config"])
+    model.load_state_dict(ckpt["model_state"])
+    model.eval()
+    return model, tokenizer
+
+
+@torch.no_grad()
+def milestone_5(
+    prompt: str = "Cardiology:",
+    max_new_tokens: int = 40,
+    temperature: float = 0.8,
+    top_k: int = 20,
+    checkpoint_path: Path = CHECKPOINT_PATH,
+) -> str:
+    model, tokenizer = load_checkpoint(checkpoint_path)
+
+    ids = tokenizer.encode(prompt)
+    if not ids:
+        ids = [ord(" ")]
+    idx = torch.tensor([ids], dtype=torch.long)
+
+    for _ in range(max_new_tokens):
+        idx_cond = idx[:, -model.context_len :]
+        logits, _ = model(idx_cond)
+        logits = logits[:, -1, :] / max(temperature, 1e-5)
+
+        if top_k is not None and top_k < logits.size(-1):
+            v, _ = torch.topk(logits, top_k)
+            logits[logits < v[:, [-1]]] = float("-inf")
+
+        probs = F.softmax(logits, dim=-1)
+        next_id = torch.multinomial(probs, num_samples=1)
+        idx = torch.cat((idx, next_id), dim=1)
+
+        if tokenizer.decode([next_id.item()]) == "\n":
+            break
+
+    return tokenizer.decode(idx[0].tolist()).strip()
 
 
 # --- Milestone 6: Create a CLI for students to enter partial phrases and get completions.
