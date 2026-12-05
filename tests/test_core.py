@@ -3,8 +3,8 @@
 They start skipped. Remove the `skip` line as you work on each milestone.
 """
 import pytest
-
-from app.core import milestone_1
+import torch
+from app.core import milestone_1, milestone_2
 
 
 # Milestone 1: Curate a small corpus of public domain medical texts (e.g., anatomy, physiology).
@@ -21,9 +21,22 @@ def test_milestone_1():
 
 
 # Milestone 2: Implement the byte-pair tokenizer and generate embeddings from the medical corpus.
-@pytest.mark.skip(reason="remove this line when you start milestone 2")
 def test_milestone_2():
-    raise NotImplementedError("write the test for milestone 2")
+    result = milestone_2()
+
+    tokenizer = result["tokenizer"]
+    token_ids = result["token_ids"]
+    embeddings = result["embeddings"]
+
+    sample = "Cardiology: the study of the heart."
+    encoded = tokenizer.encode(sample)
+    assert tokenizer.decode(encoded) == sample
+    assert tokenizer.vocab_size > 256
+    assert len(token_ids) > 100
+
+    assert isinstance(embeddings, torch.Tensor)
+    assert embeddings.ndim == 2
+    assert embeddings.shape[1] == result["embed_dim"]
 
 
 # Milestone 3: Build the causal self-attention mechanism and assemble the transformer block.
