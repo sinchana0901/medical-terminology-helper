@@ -320,5 +320,15 @@ def milestone_5(
 
 # --- Milestone 6: Create a CLI for students to enter partial phrases and get completions.
 # Hint: Create a CLI for students to enter partial phrases and get completions.
-def milestone_6():  # TODO(milestone 6)
-    raise NotImplementedError("TODO(milestone 6)")
+def milestone_6(
+    prompt: str = "Cardiology:",
+    max_new_tokens: int = 40,
+    temperature: float = 0.8,
+    checkpoint_path: Path = CHECKPOINT_PATH,
+) -> str:
+    return milestone_5(
+        prompt=prompt,
+        max_new_tokens=max_new_tokens,
+        temperature=temperature,
+        checkpoint_path=checkpoint_path,
+    )
