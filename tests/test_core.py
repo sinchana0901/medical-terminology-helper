@@ -4,10 +4,20 @@ They start skipped. Remove the `skip` line as you work on each milestone.
 """
 import pytest
 
+from app.core import milestone_1
+
+
 # Milestone 1: Curate a small corpus of public domain medical texts (e.g., anatomy, physiology).
-@pytest.mark.skip(reason="remove this line when you start milestone 1")
 def test_milestone_1():
-    raise NotImplementedError("write the test for milestone 1")
+    corpus = milestone_1()
+
+    assert isinstance(corpus, str)
+    assert len(corpus) > 1000
+    assert "\r" not in corpus
+
+    lowered = corpus.lower()
+    for term in ("cardiology", "heart", "blood", "cell"):
+        assert term in lowered
 
 
 # Milestone 2: Implement the byte-pair tokenizer and generate embeddings from the medical corpus.

@@ -2,12 +2,15 @@
 
 # --- Milestone 1: Curate a small corpus of public domain medical texts (e.g., anatomy, physiology).
 # Hint: Curate a small corpus of public domain medical texts (e.g., anatomy, physiology).
-def milestone_1():  # TODO(milestone 1)
-    raise NotImplementedError("TODO(milestone 1)")
+from pathlib import Path
+
+CORPUS_PATH = Path(__file__).resolve().parent.parent / "data" / "medical_corpus.txt"
 
 
-# --- Milestone 2: Implement the byte-pair tokenizer and generate embeddings from the medical corpus.
-# Hint: Implement the byte-pair tokenizer and generate embeddings from the medical corpus.
+def milestone_1() -> str:
+    raw_text = CORPUS_PATH.read_text(encoding="utf-8")
+    cleaned = raw_text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    return cleaned
 def milestone_2():  # TODO(milestone 2)
     raise NotImplementedError("TODO(milestone 2)")
 
