@@ -1,0 +1,375 @@
+Cardiology: the study of the heart and blood vessels.
+
+Anatomy: the study of the structure of the body and its parts.
+
+Physiology: the study of the normal functions of living organisms and their parts.
+
+Pathology: the study of the causes and effects of disease or injury.
+
+Histology: the microscopic study of the structure of biological tissues.
+
+Cytology: the study of the structure, function, and chemistry of individual cells.
+
+Neurology: the branch of medicine dealing with disorders of the nervous system.
+
+Pulmonology: the study of diseases involving the respiratory tract and lungs.
+
+Nephrology: the study of normal kidney function and kidney disease.
+
+Gastroenterology: the branch of medicine focused on the digestive system and its disorders.
+
+Hematology: the study of blood, blood-forming organs, and blood diseases.
+
+Endocrinology: the study of the endocrine system, hormones, and metabolic disorders.
+
+Dermatology: the branch of medicine dealing with the skin, nails, and hair.
+
+Immunology: the study of the immune system and how the body defends against pathogens.
+
+Oncology: the branch of medicine that deals with the prevention, diagnosis, and treatment of cancer.
+
+Orthopedics: the branch of surgery concerned with conditions involving the musculoskeletal system.
+
+Ophthalmology: the branch of medicine dealing with the anatomy, physiology, and diseases of the eye.
+
+Otolaryngology: the study of diseases of the ear, nose, and throat.
+
+Urology: the branch of medicine focused on the urinary tract system and male reproductive organs.
+
+Rheumatology: the study of autoimmune and inflammatory disorders affecting joints and connective tissues.
+
+Pharmacology: the study of how drugs interact with biological systems.
+
+Toxicology: the study of the adverse effects of chemical substances on living organisms.
+
+Microbiology: the study of microscopic organisms such as bacteria, viruses, fungi, and protozoa.
+
+Virology: the study of viruses and viral diseases.
+
+Bacteriology: the study of bacteria and their relation to medicine.
+
+Epidemiology: the study of the distribution and determinants of health and disease in populations.
+
+
+
+Heart: a muscular organ that pumps blood through the circulatory system by rhythmic contraction and dilation.
+
+Artery: a blood vessel that carries blood away from the heart toward the tissues of the body.
+
+Vein: a blood vessel that carries blood from the capillaries back toward the heart.
+
+Capillary: a microscopic blood vessel where the exchange of oxygen, nutrients, and waste occurs between blood and tissues.
+
+Aorta: the largest artery in the human body, carrying oxygenated blood from the left ventricle to the systemic circulation.
+
+Vena cava: one of two large veins that return deoxygenated blood from the body into the right atrium of the heart.
+
+Atrium: one of the two upper chambers of the heart that receives blood from the veins.
+
+Ventricle: one of the two lower muscular chambers of the heart that pumps blood into the arteries.
+
+Myocardium: the thick middle muscular layer of the heart wall responsible for contraction.
+
+Pericardium: the double-walled fibroserous sac that encloses and protects the heart.
+
+Endocardium: the smooth inner endothelial layer lining the chambers and valves of the heart.
+
+Valves: fibrous flaps in the heart and veins that prevent the backward flow of blood.
+
+Systole: the phase of the heartbeat when the heart muscle contracts and pumps blood from the chambers into the arteries.
+
+Diastole: the phase of the heartbeat when the heart muscle relaxes and allows the chambers to fill with blood.
+
+Pulse: the rhythmic throbbing of the arteries as blood is propelled through them by the beating heart.
+
+Blood pressure: the force exerted by circulating blood against the walls of the blood vessels.
+
+Hypertension: a chronic medical condition in which blood pressure in the arteries is persistently elevated.
+
+Hypotension: abnormally low blood pressure that can reduce blood flow to vital organs.
+
+Tachycardia: an abnormally rapid resting heart rate exceeding one hundred beats per minute.
+
+Bradycardia: an abnormally slow resting heart rate below sixty beats per minute.
+
+Arrhythmia: an irregular heartbeat caused by abnormal electrical signaling in the heart.
+
+Ischemia: an inadequate blood supply to an organ or tissue, especially the heart muscle.
+
+Infarction: the obstruction of blood supply to an organ or region of tissue, causing local tissue death.
+
+Atherosclerosis: the buildup of fatty plaques, cholesterol, and other substances inside the arterial walls.
+
+Thrombosis: the formation of a blood clot inside a blood vessel that obstructs blood flow.
+
+Embolism: the sudden obstruction of a blood vessel by a traveling clot, air bubble, or fat globule.
+
+
+
+Lung: one of two spongy, air-filled respiratory organs located on either side of the chest.
+
+Trachea: the windpipe, a cartilaginous tube that connects the larynx to the bronchi of the lungs.
+
+Bronchus: one of the two main air passages branching from the trachea into the left and right lungs.
+
+Bronchiole: a tiny airway branch inside the lungs that leads directly to the alveoli.
+
+Alveolus: a microscopic air sac in the lungs where oxygen and carbon dioxide are exchanged with the blood.
+
+Diaphragm: a dome-shaped sheet of skeletal muscle separating the thoracic cavity from the abdomen that drives breathing.
+
+Pleura: the thin double-layered serous membrane that surrounds the lungs and lines the chest cavity.
+
+Larynx: the voice box, a hollow muscular organ forming an air passage to the lungs and holding the vocal cords.
+
+Pharynx: the throat, a muscular tube that serves as a pathway for both air and food.
+
+Respiration: the physiological process of taking in oxygen and expelling carbon dioxide.
+
+Ventilation: the mechanical movement of air into and out of the lungs.
+
+Hypoxia: a deficiency in the amount of oxygen reaching the body tissues.
+
+Dyspnea: difficult or labored breathing, commonly described as shortness of breath.
+
+Apnea: the temporary cessation of breathing, especially during sleep.
+
+Asthma: a chronic inflammatory disease of the airways characterized by wheezing, coughing, and bronchospasm.
+
+Pneumonia: an infection that inflames the air sacs in one or both lungs, which may fill with fluid.
+
+Bronchitis: inflammation of the mucous membrane lining the bronchial tubes.
+
+Emphysema: a chronic lung condition in which the alveoli are damaged, reducing the surface area for gas exchange.
+
+
+
+Brain: the central organ of the nervous system that coordinates thought, memory, sensation, and movement.
+
+Cerebrum: the largest part of the brain, divided into two hemispheres responsible for higher cognitive functions.
+
+Cerebellum: the region at the back of the brain that coordinates voluntary muscle movement, posture, and balance.
+
+Brainstem: the posterior stalk-like part of the brain connecting the cerebrum to the spinal cord and regulating vital functions.
+
+Medulla oblongata: the lowest part of the brainstem that controls autonomic functions such as breathing and heart rate.
+
+Hypothalamus: a small region of the brain that regulates body temperature, hunger, thirst, and hormone release.
+
+Thalamus: a relay station in the brain that processes and transmits sensory and motor signals to the cerebral cortex.
+
+Hippocampus: a seahorse-shaped brain structure essential for the formation of new long-term memories.
+
+Amygdala: an almond-shaped cluster of nuclei in the temporal lobe involved in emotion and fear processing.
+
+Spinal cord: the cylindrical bundle of nerve fibers running down the vertebral column that transmits signals between the brain and body.
+
+Neuron: a specialized nerve cell that transmits electrical and chemical signals throughout the nervous system.
+
+Axon: the long slender projection of a neuron that conducts electrical impulses away from the cell body.
+
+Dendrite: a branched extension of a neuron that receives incoming signals from other nerve cells.
+
+Synapse: the microscopic junction between two neurons where neurotransmitters transmit signals.
+
+Myelin: a fatty insulating sheath surrounding nerve axons that increases the speed of electrical impulse conduction.
+
+Neurotransmitter: a chemical messenger released across a synapse to transmit a signal from one neuron to another.
+
+Meninges: the three protective membranes that surround and cushion the brain and spinal cord.
+
+Cerebrospinal fluid: a clear, colorless liquid that bathes the brain and spinal cord to provide cushioning and nutrients.
+
+Reflex: an automatic, involuntary motor response to a sensory stimulus mediated by a neural pathway.
+
+Stroke: a sudden interruption of blood supply to part of the brain, causing rapid loss of neurological function.
+
+Seizure: a sudden, uncontrolled burst of electrical activity in the brain causing temporary changes in behavior or movement.
+
+Neuropathy: damage or dysfunction of one or more peripheral nerves, resulting in numbness, tingling, or weakness.
+
+
+
+Bone: a rigid, calcified connective tissue that forms the structural framework of the vertebrate skeleton.
+
+Cartilage: a flexible, resilient connective tissue found in joints, the rib cage, the ear, and the nose.
+
+Ligament: a tough band of fibrous connective tissue that connects one bone to another bone at a joint.
+
+Tendon: a strong cord of fibrous connective tissue that attaches skeletal muscle to bone.
+
+Joint: the point of articulation where two or more bones meet to allow movement and mechanical support.
+
+Synovial fluid: a viscous lubricating liquid found in the cavities of movable joints that reduces friction.
+
+Bone marrow: the soft, spongy tissue inside the cavities of bones where blood cells are produced.
+
+Periosteum: a dense layer of vascular connective tissue enveloping the outer surface of bones.
+
+Cranium: the bony structure of the skull that encloses and protects the brain.
+
+Vertebra: one of the individual interlocking bones that make up the spinal column.
+
+Femur: the thigh bone, the longest and strongest bone in the human body.
+
+Humerus: the long bone of the upper arm extending from the shoulder to the elbow.
+
+Skeletal muscle: striated muscle tissue attached to bones that is under voluntary control for body movement.
+
+Smooth muscle: involuntary, non-striated muscle tissue found in the walls of internal organs and blood vessels.
+
+Cardiac muscle: specialized involuntary striated muscle tissue that forms the contractile wall of the heart.
+
+Fracture: a partial or complete break in the continuity of a bone.
+
+Arthritis: inflammation of one or more joints, causing pain, swelling, and stiffness.
+
+Osteoporosis: a medical condition in which bones become weak, porous, and brittle from loss of tissue.
+
+
+
+Esophagus: a muscular tube that carries food and liquid from the pharynx to the stomach.
+
+Stomach: a J-shaped muscular organ that breaks down food using acidic gastric juices and digestive enzymes.
+
+Small intestine: the long, coiled tube where most enzymatic digestion and nutrient absorption take place.
+
+Large intestine: the terminal section of the digestive tract that absorbs water and electrolytes and forms feces.
+
+Liver: a large metabolic organ that produces bile, detoxifies chemicals, and regulates blood nutrients.
+
+Gallbladder: a small pear-shaped sac beneath the liver that stores and concentrates bile.
+
+Pancreas: a glandular organ that secretes digestive enzymes into the intestine and releases insulin and glucagon into the blood.
+
+Spleen: an abdominal organ of the lymphatic system that filters blood, recycles old red blood cells, and stores immune cells.
+
+Peristalsis: the wave-like involuntary contraction of smooth muscle that propels food through the digestive tract.
+
+Enzyme: a biological protein catalyst that accelerates specific chemical reactions in the body.
+
+Bile: a greenish-yellow digestive fluid produced by the liver that emulsifies fats in the small intestine.
+
+Metabolism: the sum of all chemical processes that occur within a living organism to maintain life.
+
+Absorption: the uptake of digested nutrients, water, and electrolytes from the intestinal lumen into the bloodstream.
+
+Gastritis: inflammation of the protective lining of the stomach.
+
+Hepatitis: inflammation of the liver, commonly caused by viral infection or toxins.
+
+
+
+Kidney: one of two bean-shaped organs that filter waste products from the blood and produce urine.
+
+Nephron: the microscopic functional unit of the kidney responsible for filtration, reabsorption, and secretion.
+
+Glomerulus: a tiny network of capillaries inside the nephron where blood filtration begins.
+
+Ureter: a muscular duct that transports urine from each kidney down to the urinary bladder.
+
+Bladder: a hollow, distensible muscular sac that stores urine before excretion.
+
+Urethra: the tube that carries urine from the bladder out of the body.
+
+Homeostasis: the maintenance of a stable internal physiological environment despite external changes.
+
+Electrolyte: a mineral in blood and body fluids that carries an electric charge, such as sodium, potassium, or calcium.
+
+Dialysis: the clinical process of filtering waste and excess fluid from the blood when the kidneys fail.
+
+
+
+Blood: a specialized fluid connective tissue that transports oxygen, nutrients, hormones, and waste products throughout the body.
+
+Plasma: the pale yellow liquid component of blood that suspends blood cells and carries dissolved proteins and nutrients.
+
+Erythrocyte: a red blood cell that contains hemoglobin and transports oxygen from the lungs to body tissues.
+
+Leukocyte: a white blood cell that defends the body against infectious organisms and foreign substances.
+
+Platelet: a tiny cell fragment in the blood that aggregates to form clots and stop bleeding.
+
+Hemoglobin: an iron-containing protein in red blood cells that binds oxygen for transport.
+
+Anemia: a condition marked by a deficiency of red blood cells or hemoglobin, reducing oxygen delivery to tissues.
+
+Coagulation: the complex cascade of reactions by which liquid blood forms a solid clot.
+
+Antibody: a Y-shaped immune protein produced by B lymphocytes to neutralize specific antigens.
+
+Antigen: a foreign substance or molecule that triggers an immune response in the body.
+
+Lymph: a clear fluid containing white blood cells that circulates through the lymphatic vessels to maintain fluid balance.
+
+Lymph node: a small bean-shaped organ along lymphatic vessels that filters lymph and houses immune cells.
+
+Inflammation: a localized protective immune response to tissue injury or infection characterized by redness, heat, swelling, and pain.
+
+Pathogen: any microorganism, such as a bacterium, virus, or fungus, capable of causing disease.
+
+Infection: the invasion and multiplication of pathogenic microorganisms within body tissues.
+
+Sepsis: a life-threatening medical emergency caused by an overwhelming systemic immune response to infection.
+
+
+
+Cell: the basic structural, functional, and biological unit of all living organisms.
+
+Nucleus: the membrane-bound organelle of a eukaryotic cell that houses genetic material.
+
+Mitochondrion: an organelle that generates most of the chemical energy of the cell in the form of adenosine triphosphate.
+
+Ribosome: a molecular machine within the cell that synthesizes proteins from messenger RNA instructions.
+
+Cell membrane: a semipermeable lipid bilayer that encloses the cell and regulates what enters and leaves.
+
+Cytoplasm: the gel-like fluid inside the cell that surrounds organelles and supports metabolic reactions.
+
+Deoxyribonucleic acid: the double-stranded molecule that encodes genetic instructions for growth and function.
+
+Mitosis: the process of cell division that produces two genetically identical daughter cells for growth and repair.
+
+Meiosis: a specialized type of cell division that reduces chromosome number by half to produce gametes.
+
+Hormone: a chemical messenger secreted by an endocrine gland into the bloodstream to regulate target organs.
+
+Insulin: a pancreatic hormone that lowers blood glucose levels by promoting cellular uptake of sugar.
+
+Glucagon: a pancreatic hormone that raises blood glucose levels by stimulating glycogen breakdown in the liver.
+
+Adrenaline: a hormone secreted by the adrenal glands that prepares the body for rapid fight-or-flight responses.
+
+Thyroid: a butterfly-shaped endocrine gland in the neck that regulates metabolic rate and energy production.
+
+Pituitary gland: a pea-sized gland at the base of the brain that secretes hormones controlling other endocrine glands.
+
+Diabetes: a chronic metabolic disorder characterized by elevated blood glucose due to impaired insulin production or action.
+
+Epidermis: the outermost protective layer of the skin that provides a waterproof barrier.
+
+Dermis: the thick middle layer of skin containing blood vessels, nerve endings, sweat glands, and hair follicles.
+
+Diagnosis: the identification of the nature and cause of an illness through examination of symptoms and tests.
+
+Prognosis: the likely course and expected outcome of a medical condition.
+
+Symptom: a physical or mental feature perceived by a patient that indicates a condition of disease.
+
+Sign: an objective clinical finding observed or measured by a healthcare provider during examination.
+
+Acute: a condition characterized by a rapid onset and a relatively short, severe course.
+
+Chronic: a medical condition that develops slowly and persists over a long period of time.
+
+Benign: a non-cancerous growth or condition that does not invade nearby tissues or spread.
+
+Malignant: a cancerous growth that invades surrounding tissues and can metastasize to distant organs.
+
+Edema: an abnormal accumulation of fluid in the interstitial spaces of body tissues causing swelling.
+
+Fever: a temporary elevation of body temperature above the normal range, usually in response to infection.
+
+Cyanosis: a bluish discoloration of the skin and mucous membranes caused by insufficient oxygen in the blood.
+
+Jaundice: a yellowing of the skin and eyes caused by an elevated level of bilirubin in the blood.
