@@ -9,7 +9,7 @@ import math
 import torch.nn.functional as F
 
 CORPUS_PATH = Path(__file__).resolve().parent.parent / "data" / "medical_corpus.txt"
-
+CHECKPOINT_PATH = Path(__file__).resolve().parent.parent / "data" / "medical_gpt.pt"
 
 def milestone_1() -> str:
     raw_text = CORPUS_PATH.read_text(encoding="utf-8")
@@ -165,8 +165,104 @@ def milestone_3(embed_dim: int = 64, num_heads: int = 4, context_len: int = 64) 
 
 # --- Milestone 4: Set up the training loop and train the GPT model on the medical text data.
 # Hint: Set up the training loop and train the GPT model on the medical text data.
-def milestone_4():  # TODO(milestone 4)
-    raise NotImplementedError("TODO(milestone 4)")
+class MedicalGPT(nn.Module):
+    def __init__(
+        self,
+        vocab_size: int,
+        embed_dim: int = 64,
+        num_heads: int = 4,
+        num_layers: int = 2,
+        context_len: int = 64,
+        dropout: float = 0.1,
+    ):
+        super().__init__()
+        self.context_len = context_len
+        self.tok_emb = nn.Embedding(vocab_size, embed_dim)
+        self.pos_emb = nn.Embedding(context_len, embed_dim)
+        self.blocks = nn.Sequential(
+            *[TransformerBlock(embed_dim, num_heads, context_len, dropout) for _ in range(num_layers)]
+        )
+        self.ln_f = nn.LayerNorm(embed_dim)
+        self.lm_head = nn.Linear(embed_dim, vocab_size)
+
+    def forward(self, idx: torch.Tensor, targets: torch.Tensor | None = None):
+        B, T = idx.shape
+        positions = torch.arange(T, device=idx.device)
+        x = self.tok_emb(idx) + self.pos_emb(positions)
+        x = self.ln_f(self.blocks(x))
+        logits = self.lm_head(x)
+
+        loss = None
+        if targets is not None:
+            loss = F.cross_entropy(logits.view(B * T, -1), targets.view(B * T))
+        return logits, loss
+
+
+def milestone_4(
+    steps: int = 300,
+    batch_size: int = 16,
+    lr: float = 3e-3,
+    embed_dim: int = 64,
+    num_heads: int = 4,
+    num_layers: int = 2,
+    context_len: int = 64,
+    save_path: Path = CHECKPOINT_PATH,
+) -> dict:
+    torch.manual_seed(42)
+    m2 = milestone_2(embed_dim=embed_dim, context_len=context_len)
+    tokenizer = m2["tokenizer"]
+    data = torch.tensor(m2["token_ids"], dtype=torch.long)
+
+    model = MedicalGPT(
+        vocab_size=tokenizer.vocab_size,
+        embed_dim=embed_dim,
+        num_heads=num_heads,
+        num_layers=num_layers,
+        context_len=context_len,
+    )
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
+
+    losses: list[float] = []
+    model.train()
+    for _ in range(steps):
+        ix = torch.randint(0, len(data) - context_len - 1, (batch_size,))
+        x = torch.stack([data[i : i + context_len] for i in ix])
+        y = torch.stack([data[i + 1 : i + context_len + 1] for i in ix])
+
+        _, loss = model(x, y)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        losses.append(loss.item())
+
+    save_path = Path(save_path)
+    save_path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(
+        {
+            "model_state": model.state_dict(),
+            "config": {
+                "vocab_size": tokenizer.vocab_size,
+                "embed_dim": embed_dim,
+                "num_heads": num_heads,
+                "num_layers": num_layers,
+                "context_len": context_len,
+            },
+            "tokenizer": {
+                "target_vocab_size": tokenizer.target_vocab_size,
+                "merges": tokenizer.merges,
+                "vocab": tokenizer.vocab,
+            },
+        },
+        save_path,
+    )
+
+    return {
+        "model": model,
+        "tokenizer": tokenizer,
+        "initial_loss": losses[0],
+        "final_loss": losses[-1],
+        "checkpoint_path": str(save_path),
+    }
 
 
 # --- Milestone 5: Implement a text generation function to complete medical phrases or definitions.
