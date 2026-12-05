@@ -4,7 +4,7 @@ They start skipped. Remove the `skip` line as you work on each milestone.
 """
 import pytest
 import torch
-from app.core import milestone_1, milestone_2
+from app.core import milestone_1, milestone_2, milestone_3
 
 
 # Milestone 1: Curate a small corpus of public domain medical texts (e.g., anatomy, physiology).
@@ -40,9 +40,28 @@ def test_milestone_2():
 
 
 # Milestone 3: Build the causal self-attention mechanism and assemble the transformer block.
-@pytest.mark.skip(reason="remove this line when you start milestone 3")
 def test_milestone_3():
-    raise NotImplementedError("write the test for milestone 3")
+    result = milestone_3()
+    block = result["block"]
+    output = result["output"]
+    embed_dim = result["embed_dim"]
+
+    assert isinstance(output, torch.Tensor)
+    assert output.ndim == 3
+    assert output.shape[2] == embed_dim
+
+    # Causality check: changing a future token must not affect earlier token outputs
+    block.eval()
+    x1 = torch.randn(1, 8, embed_dim)
+    x2 = x1.clone()
+    x2[0, 5, :] += 10.0  # modify token at index 5
+
+    with torch.no_grad():
+        y1 = block(x1)
+        y2 = block(x2)
+
+    assert torch.allclose(y1[0, :5], y2[0, :5], atol=1e-5)
+    assert not torch.allclose(y1[0, 5:], y2[0, 5:], atol=1e-5)
 
 
 # Milestone 4: Set up the training loop and train the GPT model on the medical text data.

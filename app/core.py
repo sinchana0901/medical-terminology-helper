@@ -5,6 +5,8 @@
 from pathlib import Path
 import torch
 import torch.nn as nn
+import math
+import torch.nn.functional as F
 
 CORPUS_PATH = Path(__file__).resolve().parent.parent / "data" / "medical_corpus.txt"
 
@@ -94,8 +96,71 @@ def milestone_2(vocab_size: int = 320, embed_dim: int = 64, context_len: int = 6
 
 # --- Milestone 3: Build the causal self-attention mechanism and assemble the transformer block.
 # Hint: Build the causal self-attention mechanism and assemble the transformer block.
-def milestone_3():  # TODO(milestone 3)
-    raise NotImplementedError("TODO(milestone 3)")
+class CausalSelfAttention(nn.Module):
+    def __init__(self, embed_dim: int, num_heads: int, context_len: int, dropout: float = 0.1):
+        super().__init__()
+        assert embed_dim % num_heads == 0, "embed_dim must be divisible by num_heads"
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+
+        self.qkv = nn.Linear(embed_dim, 3 * embed_dim)
+        self.proj = nn.Linear(embed_dim, embed_dim)
+        self.dropout = nn.Dropout(dropout)
+
+        mask = torch.triu(torch.ones(context_len, context_len, dtype=torch.bool), diagonal=1)
+        self.register_buffer("causal_mask", mask.view(1, 1, context_len, context_len))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, T, C = x.shape
+        qkv = self.qkv(x).view(B, T, 3, self.num_heads, self.head_dim)
+        q, k, v = qkv.unbind(dim=2)  # each: (B, T, num_heads, head_dim)
+
+        q = q.transpose(1, 2)  # (B, num_heads, T, head_dim)
+        k = k.transpose(1, 2)
+        v = v.transpose(1, 2)
+
+        scores = (q @ k.transpose(-2, -1)) / math.sqrt(self.head_dim)
+        scores = scores.masked_fill(self.causal_mask[:, :, :T, :T], float("-inf"))
+        weights = self.dropout(F.softmax(scores, dim=-1))
+
+        out = weights @ v  # (B, num_heads, T, head_dim)
+        out = out.transpose(1, 2).contiguous().view(B, T, C)
+        return self.proj(out)
+
+
+class TransformerBlock(nn.Module):
+    def __init__(self, embed_dim: int, num_heads: int, context_len: int, dropout: float = 0.1):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(embed_dim)
+        self.attn = CausalSelfAttention(embed_dim, num_heads, context_len, dropout)
+        self.ln2 = nn.LayerNorm(embed_dim)
+        self.ffn = nn.Sequential(
+            nn.Linear(embed_dim, 4 * embed_dim),
+            nn.GELU(),
+            nn.Linear(4 * embed_dim, embed_dim),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = x + self.attn(self.ln1(x))
+        x = x + self.ffn(self.ln2(x))
+        return x
+
+
+def milestone_3(embed_dim: int = 64, num_heads: int = 4, context_len: int = 64) -> dict:
+    m2 = milestone_2(embed_dim=embed_dim, context_len=context_len)
+    x = m2["embeddings"].unsqueeze(0)  # add batch dimension: (1, T, C)
+
+    block = TransformerBlock(embed_dim=embed_dim, num_heads=num_heads, context_len=context_len)
+    output = block(x)
+
+    return {
+        "block": block,
+        "output": output,
+        "embed_dim": embed_dim,
+        "num_heads": num_heads,
+        "context_len": context_len,
+    }
 
 
 # --- Milestone 4: Set up the training loop and train the GPT model on the medical text data.
